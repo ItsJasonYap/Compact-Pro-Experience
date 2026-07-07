@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INDIBA COMPACT Pro Experience | July 8, 2026</title>
+<style>
+  :root {
+    --black: #0a0a0d;
+    --black-2: #131018;
+    --purple: #7c2ff2;
+    --purple-2: #b98cf7;
+    --purple-glow: rgba(124,47,242,0.45);
+    --white: #f5f3fa;
+    --gray: #b9b4c4;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display:block; }
+
+  header {
+    position: sticky; top:0; z-index: 50;
+    background: rgba(10,10,13,0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(124,47,242,0.25);
+    padding: 16px 6%;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  header img { height: 28px; }
+  header .cta-small {
+    background: var(--purple);
+    color:#fff; padding:10px 20px; border-radius:30px;
+    font-size:14px; font-weight:600; letter-spacing:0.3px;
+    box-shadow: 0 0 20px var(--purple-glow);
+    transition: transform .2s ease;
+  }
+  header .cta-small:hover { transform: translateY(-2px); }
+
+  .hero {
+    position:relative;
+    padding: 90px 6% 70px;
+    text-align:center;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(124,47,242,0.35), transparent 45%),
+      radial-gradient(circle at 80% 10%, rgba(185,140,247,0.25), transparent 40%),
+      linear-gradient(180deg, #0a0a0d 0%, #140d1f 100%);
+  }
+  .eyebrow {
+    display:inline-block;
+    color: var(--purple-2);
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight:700;
+    text-transform: uppercase;
+    border: 1px solid rgba(185,140,247,0.4);
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 68px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(90deg, #fff, var(--purple-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 18px;
+  }
+  .hero p.sub {
+    max-width: 640px;
+    margin: 0 auto 36px;
+    color: var(--gray);
+    font-size: 18px;
+  }
+  .details-row {
+    display:flex; flex-wrap:wrap; gap:18px; justify-content:center;
+    margin-bottom: 40px;
+  }
+  .chip {
+    background: var(--black-2);
+    border: 1px solid rgba(124,47,242,0.35);
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 15px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .chip b { color: #fff; }
+  .cta-main {
+    display:inline-block;
+    background: linear-gradient(90deg, var(--purple), #a259f7);
+    color:#fff;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 18px 46px;
+    border-radius: 40px;
+    box-shadow: 0 0 40px var(--purple-glow);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .cta-main:hover { transform: translateY(-3px); box-shadow: 0 0 55px var(--purple-glow); }
+  .free-tag {
+    display:block; margin-top:14px; color: var(--purple-2); font-size:14px; letter-spacing:1px; text-transform:uppercase; font-weight:700;
+  }
+  .hero-img-wrap {
+    margin-top: 60px;
+    border-radius: 24px;
+    overflow:hidden;
+    border: 1px solid rgba(124,47,242,0.3);
+    box-shadow: 0 20px 80px rgba(124,47,242,0.2);
+    max-width: 780px;
+    margin-left:auto; margin-right:auto;
+    background:#fff;
+  }
+
+  section { padding: 80px 6%; max-width: 1100px; margin: 0 auto; }
+  .section-title {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 800;
+    text-align:center;
+    margin-bottom: 14px;
+  }
+  .section-title span { color: var(--purple-2); }
+  .section-sub {
+    text-align:center;
+    color: var(--gray);
+    max-width: 650px;
+    margin: 0 auto 50px;
+  }
+
+  .grid-3 {
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 26px;
+  }
+  .card {
+    background: var(--black-2);
+    border: 1px solid rgba(124,47,242,0.2);
+    border-radius: 18px;
+    padding: 30px 26px;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  .card:hover { border-color: rgba(124,47,242,0.6); transform: translateY(-4px); }
+  .card .num {
+    color: var(--purple-2);
+    font-size: 13px;
+    font-weight:800;
+    letter-spacing:2px;
+    margin-bottom:12px;
+  }
+  .card h3 { font-size: 19px; margin-bottom: 10px; }
+  .card p { color: var(--gray); font-size: 15px; }
+
+  .tech-section {
+    background: var(--black-2);
+    border-top: 1px solid rgba(124,47,242,0.2);
+    border-bottom: 1px solid rgba(124,47,242,0.2);
+  }
+  .tech-flex {
+    display:flex; gap: 60px; align-items:center; flex-wrap:wrap;
+  }
+  .tech-flex .text { flex: 1 1 380px; }
+  .tech-flex .img { flex: 1 1 380px; }
+  .tech-flex .img img { border-radius: 18px; }
+  .tech-flex ul { margin-top: 20px; padding-left: 0; list-style:none; }
+  .tech-flex li {
+    padding: 10px 0 10px 28px;
+    position: relative;
+    color: var(--gray);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .tech-flex li:before {
+    content: "";
+    position:absolute; left:0; top:18px;
+    width:8px; height:8px; border-radius:50%;
+    background: var(--purple);
+    box-shadow: 0 0 10px var(--purple-glow);
+  }
+  .tech-flex li b { color: #fff; }
+
+  .agenda { }
+  .agenda-item {
+    display:flex; gap:24px; align-items:flex-start;
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .agenda-item .time {
+    min-width: 110px;
+    color: var(--purple-2);
+    font-weight:700;
+    font-size: 15px;
+  }
+  .agenda-item h4 { font-size:17px; margin-bottom:4px; }
+  .agenda-item p { color: var(--gray); font-size:14px; }
+
+  .location-box {
+    background: var(--black-2);
+    border: 1px solid rgba(124,47,242,0.25);
+    border-radius: 20px;
+    padding: 40px;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:26px;
+  }
+  .location-box h3 { font-size: 24px; margin-bottom:8px; }
+  .location-box p { color: var(--gray); }
+  .location-box a.map-link { color: var(--purple-2); font-weight:600; }
+
+  .final-cta {
+    text-align:center;
+    background: radial-gradient(circle at 50% 0%, rgba(124,47,242,0.35), transparent 60%), var(--black-2);
+    border-radius: 26px;
+    padding: 70px 30px;
+    border: 1px solid rgba(124,47,242,0.3);
+  }
+  .final-cta h2 { font-size: clamp(28px,4vw,40px); font-weight:800; margin-bottom:16px; }
+  .final-cta p { color: var(--gray); max-width:520px; margin: 0 auto 30px; }
+
+  footer {
+    text-align:center;
+    padding: 40px 6% 60px;
+    color: var(--gray);
+    font-size: 13px;
+    border-top: 1px solid rgba(124,47,242,0.15);
+  }
+  footer img { height: 24px; margin: 0 auto 16px; opacity:0.8; }
+
+  @media (max-width: 640px) {
+    section { padding: 60px 6%; }
+    .location-box { flex-direction:column; text-align:center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="https://indiba.com/wp-content/uploads/2024/08/indibaLogoxwhite.svg" alt="INDIBA">
+  <a class="cta-small" href="#signup">Sign Up</a>
+</header>
+
+<div class="hero">
+  <span class="eyebrow">Live Product Experience</span>
+  <h1>INDIBA COMPACT Pro<br>Experience Event</h1>
+  <p class="sub">Get hands-on with COMPACT Pro — INDIBA's premium radiofrequency device engineered for rehabilitation, sports, and dermatofunctional therapy. See the DUAL RES Mode and Smart Electrodes in action.</p>
+
+  <div class="details-row">
+    <div class="chip">📅 <b>Wednesday, July 8, 2026</b></div>
+    <div class="chip">📍 <b>Fahrenheit88, Kuala Lumpur</b></div>
+    <div class="chip">🎟️ <b>Free Entry</b></div>
+  </div>
+
+  <a class="cta-main" href="#signup">Reserve Your Spot</a>
+  <span class="free-tag">Limited Seats · Registration Required</span>
+
+  <div class="hero-img-wrap">
+    <img src="https://indiba.com/wp-content/uploads/2025/03/Landing-Page-Compact-Pro-2.png" alt="INDIBA COMPACT Pro device">
+  </div>
+</div>
+
+<section>
+  <h2 class="section-title">Why Attend the <span>COMPACT Pro Experience</span></h2>
+  <p class="section-sub">A hands-on session for clinicians, therapists, and specialists who want to see premium radiofrequency therapy up close.</p>
+  <div class="grid-3">
+    <div class="card">
+      <div class="num">01</div>
+      <h3>Live Device Demo</h3>
+      <p>Watch a full COMPACT Pro treatment demonstration, including DUAL RES Mode for simultaneous bilateral treatments.</p>
+    </div>
+    <div class="card">
+      <div class="num">02</div>
+      <h3>Smart Technology Walkthrough</h3>
+      <p>See the Smart Handle and Smart Electrodes with real-time temperature feedback in action.</p>
+    </div>
+    <div class="card">
+      <div class="num">03</div>
+      <h3>Clinical Applications</h3>
+      <p>Learn how COMPACT Pro applies to rehabilitation, sports recovery, and dermatofunctional treatments.</p>
+    </div>
+    <div class="card">
+      <div class="num">04</div>
+      <h3>Ask the Experts</h3>
+      <p>Get your technique and protocol questions answered directly by INDIBA specialists on-site.</p>
+    </div>
+    <div class="card">
+      <div class="num">05</div>
+      <h3>Hands-On Trial</h3>
+      <p>Try the device yourself and feel the Continuous Modulation Technology and 448 kHz frequency in practice.</p>
+    </div>
+    <div class="card">
+      <div class="num">06</div>
+      <h3>Network & Connect</h3>
+      <p>Meet fellow physiotherapists, clinics, and specialists exploring premium recovery technology.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tech-section">
+  <div class="tech-flex">
+    <div class="text">
+      <h2 class="section-title" style="text-align:left; margin-bottom:16px;">The <span>Power Play</span></h2>
+      <p style="color:var(--gray);">COMPACT Pro is a premium radiofrequency device engineered for clinics and specialists who demand superior performance — offering power, precision, and versatility for rehabilitation, sports, and dermatofunctional treatments.</p>
+      <ul>
+        <li><b>448 kHz Stable Frequency</b> — stimulates tissue regeneration and accelerates recovery.</li>
+        <li><b>DUAL RES Mode</b> — treats two areas simultaneously, saving time.</li>
+        <li><b>Smart Handle & Electrodes</b> — real-time temperature feedback for safe, precise treatment.</li>
+        <li><b>Continuous Modulation Technology</b> — high-dose RF therapy without unwanted heat effects.</li>
+      </ul>
+    </div>
+    <div class="img">
+      <img src="https://indiba.com/wp-content/uploads/2025/03/Technology-Device-Pro-1.png" alt="INDIBA COMPACT Pro technology">
+    </div>
+  </div>
+</section>
+
+<section class="agenda">
+  <h2 class="section-title">Event <span>Agenda</span></h2>
+  <p class="section-sub">July 8, 2026 · Fahrenheit88, Kuala Lumpur</p>
+  <div class="agenda-item">
+    <div class="time">10:00 AM</div>
+    <div><h4>Registration & Welcome</h4><p>Check-in and light refreshments.</p></div>
+  </div>
+  <div class="agenda-item">
+    <div class="time">10:30 AM</div>
+    <div><h4>INDIBA COMPACT Pro Introduction</h4><p>Overview of the device, technology, and clinical evidence.</p></div>
+  </div>
+  <div class="agenda-item">
+    <div class="time">11:15 AM</div>
+    <div><h4>Live Demonstration</h4><p>DUAL RES Mode and Smart Electrode treatment demo.</p></div>
+  </div>
+  <div class="agenda-item">
+    <div class="time">12:00 PM</div>
+    <div><h4>Hands-On Trial & Q&A</h4><p>Try the device yourself and speak with INDIBA specialists.</p></div>
+  </div>
+  <div class="agenda-item">
+    <div class="time">1:00 PM</div>
+    <div><h4>Networking & Close</h4><p>Connect with fellow attendees before wrap-up.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="location-box">
+    <div>
+      <h3>📍 Fahrenheit88, Kuala Lumpur</h3>
+      <p>Jalan Bukit Bintang, Kuala Lumpur, Malaysia</p>
+    </div>
+    <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Fahrenheit88+Kuala+Lumpur" target="_blank">View on Google Maps →</a>
+  </div>
+</section>
+
+<section id="signup">
+  <div class="final-cta">
+    <h2>Reserve Your Free Spot</h2>
+    <p>Seats are limited for the INDIBA COMPACT Pro Experience on July 8, 2026 at Fahrenheit88, Kuala Lumpur. Sign up below to confirm your place.</p>
+    <a class="cta-main" href="GOOGLE_FORM_LINK_HERE" target="_blank">Sign Up via Google Form</a>
+  </div>
+</section>
+
+<footer>
+  <img src="https://indiba.com/wp-content/uploads/2024/08/indibaLogoxwhite.svg" alt="INDIBA">
+  <p>INDIBA COMPACT Pro Experience &middot; July 8, 2026 &middot; Fahrenheit88, Kuala Lumpur &middot; Free Entry</p>
+</footer>
+
+</body>
+</html>
